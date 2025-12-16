@@ -1,0 +1,25 @@
+// const Pizza = require('./pizza')
+const PizzaBuilder = require('./pizza-builder')
+const PizzaDirector = require('./pizza-director')
+
+const builder = new PizzaBuilder()
+const director = new PizzaDirector(builder)
+
+// const margherita = new Pizza('grande', 'fina', true, ['tomate', 'manjericão'])
+// const margherita = new PizzaBuilder()
+//   .setSize('grande')
+//   .setCrust('fina')
+//   .addCheese()
+//   .addTopping('tomate')
+//   .addTopping('manjericão')
+//   .build()
+const margherita = director.makeMargherita()
+
+// const pepperoni = new Pizza('média', 'tradicional', false, ['pepperoni'])
+// const pepperoni = new PizzaBuilder()
+//   .addTopping('pepperoni')
+//   .build()
+const pepperoni = director.makePepperoni()
+
+console.log(margherita)
+console.log(pepperoni)
